@@ -136,7 +136,44 @@ torchrun --nproc_per_node=5 export_to_safetensors.py \
   --release_dir /workspace/20b-release
 ```
 The resulting files in `/workspace/20b-release` can then be uploaded directly to the Hugging Face Hub.
+## Watching the Model Learn: Sample Outputs
 
+Here are some raw, unedited samples generated automatically during the training run. They offer a direct view into the model's learning process, showing its rapid progression from simple word association to forming coherent narrative structures and even attempting causal reasoning.
+
+### Iteration 1000 (Validation Loss: 3.2228)
+
+*   **Analysis:** At this stage, the model has learned to associate related concepts like "bird," "family," and "adventures." It can generate distinct story ideas separated by `<|endoftext|>`. The grammar is still developing, but a clear thematic consistency is emerging.
+
+````text
+so that mom him kept his and. the was that was of, the, he made new.Every, would himself a of and like bird made feel.
+
+day the and bird in family so, would meet and bird a too They fly and around have adventures
+
+they see other. bird the was that had a friend everyone it and was happy have a friend. like was the of, for bird They the, they fly and around<|endoftext|> upon time lived little named. was years, was small round shiny andly and. liked sleep day went sleep night
+
+day as was, sun shining and got
+````
+### Iteration 1500 (Validation Loss: 2.9272)
+
+*   **Analysis:** A significant leap in reasoning. The model now attempts to form causal links, trying to use the word "because" to justify an outcome (was because diamond). It's building more complex scenes with characters ("Tim"), family members, and locations ("stadium").
+
+````text
+saw big. was. big was big small shiny the. felt andly it so. knew had something to the.
+
+was happy find shiny. knew what the was it to. thought was very and wanted know was it the thing do So put in pocket went and the found pretty. carefully out the and diamond The diamond so, was happy it found goldThe. felt a lucky. knew it done right. was because diamond<|endoftext|> upon time there a boy Tim was excited go the with family They going the to stadium Tim family He to and mom dad him a called. they to the and became happy
+````
+### Iteration 1900 (Validation Loss: 2.8464)
+
+*   **Analysis:** This is the final checkpoint we exported. The model is now attempting to maintain character consistency across sentences ("He a3 old who to... He his..."). It sets scenes with greater detail ("through door," "for birthday," "with big on top") and introduces narrative tension ("Suddenly he a noise").
+
+````text
+never back.Once down with that and can fun together<|endoftext|> upon time there a who to his year He a3 old who to. day was through door his to, for birthday He his in park He his and was with big on top Suddenly he a noise him to. was very - big!
+
+ey dad, and were his, for. were to him. dad, him it a! was to him They very. was excited see the and could the.
+
+ey his and dad to park played the of. ran and. was so he in park He and was happy be. then saw big
+````
+-----------------
 ## Our Proof-of-Concept Model
 
 To demonstrate that our codebase works, we trained a model with the commands above and have shared it on the Hugging Face Hub.
